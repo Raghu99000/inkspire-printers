@@ -11,6 +11,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;color:#222;background:#fff}
+
 header{
   background:#111;
   padding:12px 7%;
@@ -22,16 +23,19 @@ header{
   z-index:100;
   border-bottom:2px solid #ed2939;
 }
+
 .brand-logo img{
-  height:65px;
+  height:110px;
   width:auto;
-  max-width:210px;
+  max-width:320px;
   object-fit:contain;
   display:block;
 }
+
 nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
+nav a{color:white;text-decoration:none;font-size:15px}
 nav a:hover{color:#ed2939}
+
 .hero{
   padding:90px 7%;
   background:linear-gradient(120deg,#111,#333);
@@ -44,6 +48,7 @@ nav a:hover{color:#ed2939}
 .hero h1{font-size:clamp(38px,6vw,65px);line-height:1.1;margin-bottom:20px}
 .hero h1 span{color:#ed2939}
 .hero p{font-size:18px;line-height:1.7;color:#ddd;margin-bottom:25px}
+
 .btn{
   display:inline-block;
   background:#ed2939;
@@ -56,6 +61,7 @@ nav a:hover{color:#ed2939}
   cursor:pointer;
 }
 .btn:hover{background:#c91e2d}
+
 .hero-art{
   background:#ed2939;
   padding:45px 25px;
@@ -65,9 +71,11 @@ nav a:hover{color:#ed2939}
 }
 .hero-art strong{font-size:35px;display:block}
 .hero-art p{color:white;margin-top:12px}
+
 section{padding:65px 7%}
 .section-title{text-align:center;font-size:34px;margin-bottom:12px}
 .section-sub{text-align:center;color:#777;margin-bottom:35px}
+
 .products{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
@@ -94,6 +102,7 @@ section{padding:65px 7%}
 .card p{font-size:14px;color:#777;line-height:1.5}
 .price{color:#ed2939;font-size:19px;font-weight:bold;margin:12px 0}
 .card .btn{padding:11px 17px;font-size:13px}
+
 .about{background:#f7f7f7;text-align:center;line-height:1.8}
 .about p{max-width:750px;margin:15px auto;color:#666}
 .features{
@@ -104,6 +113,7 @@ section{padding:65px 7%}
 }
 .feature{background:white;padding:24px;border-radius:10px}
 .feature strong{display:block;font-size:18px;margin-bottom:8px}
+
 .contact{background:#111;color:white}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
 .contact p{color:#ccc;line-height:1.8;margin:12px 0}
@@ -116,10 +126,25 @@ input,textarea,select{
   font-size:15px;
 }
 textarea{min-height:100px;resize:vertical}
-footer{background:#080808;color:#aaa;text-align:center;padding:22px;font-size:13px}
+
+footer{
+  background:#080808;
+  color:#aaa;
+  text-align:center;
+  padding:22px;
+  font-size:13px;
+}
+
 @media(max-width:700px){
-  header{flex-direction:column;gap:15px}
-  .brand-logo img{height:55px}
+  header{
+    flex-direction:column;
+    gap:12px;
+    padding:10px 5%;
+  }
+  .brand-logo img{
+    height:80px;
+    max-width:260px;
+  }
   nav{justify-content:center;gap:15px}
   .hero{grid-template-columns:1fr;padding-top:60px}
   .contact-grid{grid-template-columns:1fr}
@@ -260,6 +285,7 @@ footer{background:#080808;color:#aaa;text-align:center;padding:22px;font-size:13
 <section class="about" id="about">
   <h2 class="section-title">About Inkspire Printers</h2>
   <p>At Inkspire Printers, we turn creative ideas into quality printed products. From personalised gifts to business promotional materials, we help individuals and businesses bring their ideas to life.</p>
+
   <div class="features">
     <div class="feature"><strong>🎨 Custom Designs</strong>Printing made personal.</div>
     <div class="feature"><strong>⭐ Quality Printing</strong>Attention to every detail.</div>
@@ -317,6 +343,7 @@ function enquire(product){
 
 function sendEnquiry(event){
   event.preventDefault();
+
   const name = document.getElementById("name").value;
   const phone = document.getElementById("phone").value;
   const product = document.getElementById("product").value;
