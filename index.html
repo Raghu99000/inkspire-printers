@@ -5,113 +5,134 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inkspire Printers | You Think It. We Print It.</title>
-<meta name="description" content="Custom printing, business stationery, personalised gifts and promotional products in Bengaluru.">
 <style>
-:root {
-  --navy:#18324b;
-  --gold:#b58a45;
-  --cream:#fbf8f1;
-  --ink:#263746;
-  --muted:#71808c;
-  --white:#fff;
+:root{
+ --navy:#0B2C4F;
+ --pink:#E4238D;
+ --coral:#F45D57;
+ --yellow:#F0A51B;
+ --white:#FFFFFF;
+ --text:#263746;
+ --muted:#71808c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+body{font-family:Arial,sans-serif;background:#fff;color:var(--text);line-height:1.6}
 a{text-decoration:none;color:inherit}
 header{
-  position:sticky;top:0;z-index:20;background:#fff;
-  border-bottom:1px solid #eee;padding:12px 6%;
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
+ position:sticky;top:0;z-index:50;background:#fff;
+ border-bottom:2px solid var(--pink);
+ padding:10px 6%;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
 }
 .logo{display:flex;align-items:center;gap:12px}
 .logo img{width:58px;height:58px;object-fit:contain}
-.logo strong{font-size:21px;color:var(--navy);letter-spacing:.3px}
-.logo small{display:block;color:var(--gold);font-size:11px;letter-spacing:1.5px}
-nav{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600}
-nav a:hover{color:var(--gold)}
-.nav-cta,.btn{
-  display:inline-block;background:var(--navy);color:#fff;
-  padding:12px 20px;border-radius:6px;font-weight:700;
+.logo strong{font-size:20px;color:var(--navy)}
+.logo small{display:block;color:var(--pink);font-size:11px;letter-spacing:1px}
+nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--pink)}
+.btn{
+ display:inline-block;background:var(--navy);color:#fff;
+ padding:12px 21px;border-radius:7px;font-weight:bold;
+ transition:.2s;border:0;cursor:pointer;
 }
-.nav-cta:hover,.btn:hover{background:var(--gold)}
+.btn:hover{background:var(--pink)}
+.btn-pink{background:var(--pink)}
+.btn-pink:hover{background:var(--navy)}
 .hero{
-  background:linear-gradient(110deg,#fbf8f1 0%,#fff 65%);
-  padding:70px 7%;display:grid;grid-template-columns:1.05fr .95fr;
-  align-items:center;gap:45px;min-height:510px;
+ background:#fff;padding:65px 7%;min-height:510px;
+ display:grid;grid-template-columns:1.05fr .95fr;
+ gap:45px;align-items:center;
 }
-.eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px}
-.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.12;color:var(--navy);margin:16px 0}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#647482;max-width:520px;font-size:17px;margin-bottom:25px}
+.eyebrow{font-size:12px;font-weight:bold;letter-spacing:2px;color:var(--pink);text-transform:uppercase}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.12;color:var(--navy);margin:15px 0}
+.hero h1 span{color:var(--pink)}
+.hero p{font-size:17px;color:var(--muted);margin-bottom:25px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn-outline{display:inline-block;border:1px solid var(--navy);color:var(--navy);padding:11px 20px;border-radius:6px;font-weight:700}
-.hero-image{height:390px;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #18324b20}
-.hero-image img{width:100%;height:100%;object-fit:cover}
-.trust{display:flex;gap:25px;flex-wrap:wrap;margin-top:30px;color:#667581;font-size:13px}
-.trust span:before{content:"✓";color:var(--gold);font-weight:bold;margin-right:7px}
-section{padding:65px 7%}
-.section-head{text-align:center;max-width:680px;margin:0 auto 35px}
+.outline{border:2px solid var(--navy);color:var(--navy);padding:10px 20px;border-radius:7px;font-weight:bold}
+.outline:hover{border-color:var(--pink);color:var(--pink)}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:25px;font-size:13px;color:var(--muted)}
+.trust span:before{content:"✓ ";color:var(--pink);font-weight:bold}
+.slider{
+ height:390px;position:relative;overflow:hidden;
+ border-radius:16px;background:#fff;border:1px solid #eee;
+ box-shadow:0 12px 35px #0B2C4F18;
+}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide-caption{
+ position:absolute;bottom:0;left:0;right:0;
+ padding:45px 20px 20px;color:white;font-size:22px;font-weight:bold;
+ background:linear-gradient(transparent,rgba(11,44,79,.85));
+}
+section{padding:65px 7%;background:#fff}
+.section-head{text-align:center;max-width:700px;margin:0 auto 35px}
 .section-head h2{font-size:34px;color:var(--navy);margin:8px 0}
 .section-head p{color:var(--muted)}
-.catalog{background:#fff}
 .categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.categories a{padding:8px 15px;border:1px solid #e9e4d9;border-radius:30px;font-size:13px;color:var(--navy);background:var(--cream)}
-.categories a:hover{background:var(--navy);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.product{border:1px solid #eee8df;border-radius:12px;overflow:hidden;background:#fff;transition:.25s}
-.product:hover{transform:translateY(-5px);box-shadow:0 12px 30px #18324b13}
-.product img{width:100%;height:190px;object-fit:cover;background:var(--cream);display:block}
-.product-info{padding:17px}
-.product h3{font-size:17px;color:var(--navy);margin-bottom:5px}
-.product p{font-size:13px;color:var(--muted);min-height:42px}
-.price{color:var(--gold);font-weight:700;font-size:15px;margin:12px 0}
-.product a{display:block;text-align:center;background:var(--cream);color:var(--navy);padding:9px;border-radius:5px;font-size:13px;font-weight:700}
-.product a:hover{background:var(--navy);color:#fff}
-.band{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.band img{width:100%;height:330px;object-fit:cover;border-radius:14px}
-.band h2{font-size:34px;color:var(--navy);line-height:1.2;margin:10px 0 15px}
-.band p{color:var(--muted);margin-bottom:20px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
-.feature{background:#fff;border:1px solid #eee8df;border-radius:10px;padding:20px}
-.feature b{color:var(--navy);display:block;margin-bottom:5px}
-.feature span{font-size:13px;color:var(--muted)}
-.enquiry{background:#f7f9fb}
-.form-wrap{max-width:720px;margin:auto;background:#fff;padding:30px;border-radius:14px;box-shadow:0 10px 35px #18324b0d}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #dce2e7;border-radius:6px;font:inherit;background:#fff}
-textarea{grid-column:1/-1;min-height:110px;resize:vertical}
-.form-wrap button{border:0;cursor:pointer;width:100%;margin-top:15px;font-size:15px}
-.contact{background:var(--navy);color:#fff;text-align:center}
-.contact h2{font-size:32px;margin:8px 0}
-.contact p{color:#d7e0e8;margin:8px auto;max-width:650px}
-.contact .btn{background:var(--gold);margin-top:18px}
-footer{padding:22px 7%;background:#12283b;color:#d7e0e8;text-align:center;font-size:13px}
-footer a{color:#fff}
-@media(max-width:950px){
- .grid{grid-template-columns:repeat(3,1fr)}
- nav{gap:12px}
+.categories a{
+ padding:8px 15px;border:1px solid var(--pink);
+ border-radius:25px;color:var(--navy);font-size:13px;background:#fff;
 }
+.categories a:hover{background:var(--pink);color:white}
+.catalog-heading{color:var(--navy);margin:38px 0 15px;border-left:5px solid var(--pink);padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{border:1px solid #e7e7e7;border-radius:12px;overflow:hidden;background:#fff;transition:.25s}
+.product:hover{transform:translateY(-5px);box-shadow:0 12px 30px #0B2C4F18;border-color:var(--pink)}
+.product img{width:100%;height:185px;object-fit:cover;display:block}
+.product-info{padding:16px}
+.product h3{font-size:16px;color:var(--navy);margin-bottom:5px}
+.product p{font-size:13px;color:var(--muted);min-height:42px}
+.price{font-size:15px;font-weight:bold;color:var(--pink);margin:10px 0}
+.product a{display:block;text-align:center;padding:9px;background:#fff;border:1px solid var(--pink);color:var(--navy);border-radius:5px;font-size:13px;font-weight:bold}
+.product a:hover{background:var(--pink);color:white}
+.band{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.band img{width:100%;height:320px;object-fit:cover;border-radius:14px}
+.band h2{font-size:34px;color:var(--navy);margin:10px 0}
+.band p{color:var(--muted);margin-bottom:20px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.feature{padding:17px;border:1px solid #eee;border-top:4px solid var(--pink);border-radius:9px}
+.feature:nth-child(2){border-top-color:var(--coral)}
+.feature:nth-child(3){border-top-color:var(--yellow)}
+.feature b{display:block;color:var(--navy)}
+.feature span{font-size:12px;color:var(--muted)}
+.enquiry{background:#fff}
+.form-wrap{max-width:720px;margin:auto;padding:28px;background:#fff;border:1px solid #e6e6e6;border-radius:14px;box-shadow:0 10px 30px #0B2C4F0c}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d8dfe5;border-radius:6px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pink);border-color:var(--pink)}
+textarea{grid-column:1/-1;min-height:110px}
+.form-wrap button{width:100%;margin-top:15px;font-size:15px}
+.contact{background:var(--navy);color:#fff;text-align:center}
+.contact h2{font-size:32px;margin:10px 0}
+.contact p{color:#e3eaf0;margin:8px auto;max-width:700px}
+.contact .eyebrow{color:var(--yellow)}
+.contact .btn{background:var(--pink);margin-top:15px}
+.contact .btn:hover{background:var(--coral)}
+footer{background:#fff;color:var(--navy);border-top:3px solid var(--pink);padding:22px;text-align:center;font-size:13px}
+footer strong{color:var(--pink)}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){
- header{padding:10px 4%;flex-wrap:wrap}
+ header{flex-wrap:wrap;padding:10px 4%}
  .logo img{width:48px;height:48px}
- .logo strong{font-size:18px}
- nav{width:100%;justify-content:center;flex-wrap:wrap;font-size:12px;gap:13px}
- .nav-cta{padding:8px 12px}
- .hero{grid-template-columns:1fr;padding:48px 6%;gap:28px}
- .hero-image{height:270px}
+ .logo strong{font-size:17px}
+ nav{width:100%;justify-content:center;gap:13px;flex-wrap:wrap;font-size:12px}
+ .hero{grid-template-columns:1fr;padding:45px 6%;gap:25px}
+ .slider{height:270px}
+ .slide-caption{font-size:18px}
  section{padding:48px 6%}
  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
- .product img{height:145px}
- .product-info{padding:12px}
- .product h3{font-size:15px}
+ .product img{height:140px}
+ .product-info{padding:11px}
+ .product h3{font-size:14px}
  .product p{font-size:12px}
  .band{grid-template-columns:1fr}
- .band img{height:240px}
+ .band img{height:230px}
  .features{grid-template-columns:1fr}
  .form-grid{grid-template-columns:1fr}
  textarea{grid-column:auto}
- .section-head h2,.band h2{font-size:28px}
+ .section-head h2,.band h2{font-size:27px}
 }
 @media(max-width:390px){.grid{grid-template-columns:1fr}}
 </style>
@@ -119,258 +140,218 @@ footer a{color:#fff}
 <body>
 
 <header>
-  <a class="logo" href="#home">
-    <img src="inkspire-logo.jpg" alt="Inkspire Printers logo">
-    <span><strong>INKSPIRE PRINTERS</strong><small>YOU THINK IT. WE PRINT IT.</small></span>
-  </a>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#catalog">Catalogue</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a class="nav-cta" href="#enquiry">Get Quote</a>
-  </nav>
+<a class="logo" href="#home">
+ <img src="inkspire-logo.jpg" alt="Inkspire Printers Logo">
+ <span><strong>INKSPIRE PRINTERS</strong><small>YOU THINK IT. WE PRINT IT.</small></span>
+</a>
+<nav>
+ <a href="#home">Home</a>
+ <a href="#catalog">Catalogue</a>
+ <a href="#about">About</a>
+ <a href="#contact">Contact</a>
+ <a class="btn btn-pink" href="#enquiry">Get Quote</a>
+</nav>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <div>
-    <div class="eyebrow">Print your ideas with us</div>
-    <h1>Your Ideas.<br><span>Our Printing.</span></h1>
-    <p>From business stationery to personalised gifts, we bring your ideas to life with quality printing and attention to detail.</p>
-    <div class="hero-actions">
-      <a class="btn" href="#catalog">Explore Catalogue</a>
-      <a class="btn-outline" href="#enquiry">Request a Quote</a>
-    </div>
-    <div class="trust">
-      <span>Customised printing</span>
-      <span>Business & personal orders</span>
-      <span>Bengaluru</span>
-    </div>
-  </div>
-  <div class="hero-image">
-    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Creative workspace and printed materials">
-  </div>
+<div>
+ <div class="eyebrow">You Think It. We Print It.</div>
+ <h1>Your Ideas.<br><span>Our Printing.</span></h1>
+ <p>From personalised gifts to professional business printing, we turn your creative ideas into reality.</p>
+ <div class="hero-actions">
+  <a class="btn" href="#catalog">Explore Catalogue</a>
+  <a class="outline" href="#enquiry">Request a Quote</a>
+ </div>
+ <div class="trust">
+  <span>Custom printing</span>
+  <span>Personalised gifts</span>
+  <span>Business orders</span>
+ </div>
+</div>
+<div class="slider">
+ <div class="slide active">
+  <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=1100&q=85" alt="Custom mugs">
+  <div class="slide-caption">Custom Printed Mugs</div>
+ </div>
+ <div class="slide">
+  <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1100&q=85" alt="Custom bottles">
+  <div class="slide-caption">Personalised Bottles</div>
+ </div>
+ <div class="slide">
+  <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1100&q=85" alt="Personalised diaries">
+  <div class="slide-caption">Custom Diaries</div>
+ </div>
+ <div class="slide">
+  <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=1100&q=85" alt="Printed pens">
+  <div class="slide-caption">Branded Pens</div>
+ </div>
+ <div class="slide">
+  <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1100&q=85" alt="Custom T-shirts">
+  <div class="slide-caption">Custom T-Shirt Printing</div>
+ </div>
+</div>
 </section>
 
-<section class="catalog" id="catalog">
-  <div class="section-head">
-    <div class="eyebrow">Our products & services</div>
-    <h2>Explore Our Printing Catalogue</h2>
-    <p>Personalised products, promotional materials and professional business printing — all in one place.</p>
-  </div>
-  <div class="categories">
-    <a href="#gifts">Personalised Gifts</a>
-    <a href="#stationery">Business Stationery</a>
-    <a href="#marketing">Marketing Prints</a>
-    <a href="#other">Other Printing</a>
-  </div>
+<section id="catalog">
+<div class="section-head">
+ <div class="eyebrow">Our products and services</div>
+ <h2>Explore Our Printing Catalogue</h2>
+ <p>Personalised products, promotional materials and professional business printing.</p>
+</div>
+<div class="categories">
+ <a href="#gifts">Personalised Gifts</a>
+ <a href="#stationery">Business Stationery</a>
+ <a href="#marketing">Marketing Prints</a>
+ <a href="#other">Other Printing</a>
+</div>
 
-  <h3 id="gifts" style="color:#18324b;margin:25px 0 15px">Personalised Gifts</h3>
-  <div class="grid">
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=650&q=80" alt="Custom printed mug">
-      <div class="product-info"><h3>Custom Printed Mugs</h3><p>Personalised photo, logo and message mugs.</p><div class="price">₹150 onwards</div><a href="#enquiry" onclick="chooseProduct('Custom Printed Mugs')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=650&q=80" alt="Custom printed bottle">
-      <div class="product-info"><h3>Custom Bottles</h3><p>Personalised bottles for gifts and promotions.</p><div class="price">₹250 onwards</div><a href="#enquiry" onclick="chooseProduct('Custom Bottles')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=650&q=80" alt="Personalised diary">
-      <div class="product-info"><h3>Personalised Diaries</h3><p>Custom covers, names and company branding.</p><div class="price">₹95 onwards</div><a href="#enquiry" onclick="chooseProduct('Personalised Diaries')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=650&q=80" alt="Printed pens">
-      <div class="product-info"><h3>Printed Pens</h3><p>Branded pens for offices and promotional use.</p><div class="price">₹20 onwards</div><a href="#enquiry" onclick="chooseProduct('Printed Pens')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=650&q=80" alt="Custom keychain">
-      <div class="product-info"><h3>Custom Keychains</h3><p>Personalised keychains for gifts and events.</p><div class="price">₹20 onwards</div><a href="#enquiry" onclick="chooseProduct('Custom Keychains')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=650&q=80" alt="Diary and pen gift set">
-      <div class="product-info"><h3>Diary + Pen Combo</h3><p>Gift sets for employees, clients and events.</p><div class="price">₹250 onwards</div><a href="#enquiry" onclick="chooseProduct('Diary and Pen Combo')">Enquire Now</a></div>
-    </article>
-  </div>
+<h3 class="catalog-heading" id="gifts">Personalised Gifts</h3>
+<div class="grid">
+<article class="product"><img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=650&q=80" alt="Mug"><div class="product-info"><h3>Custom Printed Mugs</h3><p>Personalised photo, logo and message mugs.</p><div class="price">₹150 onwards</div><a href="#enquiry" onclick="chooseProduct('Custom Printed Mugs')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=650&q=80" alt="Bottle"><div class="product-info"><h3>Custom Bottles</h3><p>Personalised bottles for gifts and promotions.</p><div class="price">₹250 onwards</div><a href="#enquiry" onclick="chooseProduct('Custom Bottles')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=650&q=80" alt="Diary"><div class="product-info"><h3>Personalised Diaries</h3><p>Custom covers, names and company branding.</p><div class="price">₹95 onwards</div><a href="#enquiry" onclick="chooseProduct('Personalised Diaries')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=650&q=80" alt="Pen"><div class="product-info"><h3>Printed Pens</h3><p>Branded pens for offices and promotions.</p><div class="price">₹20 onwards</div><a href="#enquiry" onclick="chooseProduct('Printed Pens')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=650&q=80" alt="Keychain"><div class="product-info"><h3>Custom Keychains</h3><p>Personalised keychains for gifts and events.</p><div class="price">₹20 onwards</div><a href="#enquiry" onclick="chooseProduct('Custom Keychains')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=650&q=80" alt="Diary combo"><div class="product-info"><h3>Diary + Pen Combo</h3><p>Gift sets for employees, clients and events.</p><div class="price">₹250 onwards</div><a href="#enquiry" onclick="chooseProduct('Diary and Pen Combo')">Enquire Now</a></div></article>
+</div>
 
-  <h3 id="stationery" style="color:#18324b;margin:40px 0 15px">Business Stationery</h3>
-  <div class="grid">
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=650&q=80" alt="Business pamphlets">
-      <div class="product-info"><h3>Business Pamphlets</h3><p>Promote your business with custom pamphlets.</p><div class="price">₹1.50 / piece</div><a href="#enquiry" onclick="chooseProduct('Business Pamphlets')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=650&q=80" alt="Printed brochures">
-      <div class="product-info"><h3>Brochures</h3><p>Professional folded and multi-page brochures.</p><div class="price">₹9 / piece</div><a href="#enquiry" onclick="chooseProduct('Brochures')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=650&q=80" alt="Printed certificate">
-      <div class="product-info"><h3>Certificates</h3><p>Custom certificates for schools and events.</p><div class="price">₹10 onwards</div><a href="#enquiry" onclick="chooseProduct('Certificates')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=650&q=80" alt="Business visiting cards">
-      <div class="product-info"><h3>Visiting Cards</h3><p>Make a professional first impression.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Visiting Cards')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=650&q=80" alt="Letterhead printing">
-      <div class="product-info"><h3>Letterheads</h3><p>Branded letterheads for your business.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Letterheads')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=650&q=80" alt="Printed envelopes">
-      <div class="product-info"><h3>Printed Envelopes</h3><p>Custom envelopes with your company details.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Printed Envelopes')">Enquire Now</a></div>
-    </article>
-  </div>
+<h3 class="catalog-heading" id="stationery">Business Stationery</h3>
+<div class="grid">
+<article class="product"><img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=650&q=80" alt="Pamphlets"><div class="product-info"><h3>Business Pamphlets</h3><p>Promote your business with custom pamphlets.</p><div class="price">₹1.50 / piece</div><a href="#enquiry" onclick="chooseProduct('Business Pamphlets')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=650&q=80" alt="Brochures"><div class="product-info"><h3>Brochures</h3><p>Professional folded and multi-page brochures.</p><div class="price">₹9 / piece</div><a href="#enquiry" onclick="chooseProduct('Brochures')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=650&q=80" alt="Certificates"><div class="product-info"><h3>Certificates</h3><p>Custom certificates for schools and events.</p><div class="price">₹10 onwards</div><a href="#enquiry" onclick="chooseProduct('Certificates')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=650&q=80" alt="Visiting cards"><div class="product-info"><h3>Visiting Cards</h3><p>Professional cards for your business.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Visiting Cards')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=650&q=80" alt="Letterheads"><div class="product-info"><h3>Letterheads</h3><p>Branded letterheads for your business.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Letterheads')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=650&q=80" alt="Envelopes"><div class="product-info"><h3>Printed Envelopes</h3><p>Custom envelopes with company details.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Printed Envelopes')">Enquire Now</a></div></article>
+</div>
 
-  <h3 id="marketing" style="color:#18324b;margin:40px 0 15px">Marketing & Promotional Printing</h3>
-  <div class="grid">
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=650&q=80" alt="Printed flyers">
-      <div class="product-info"><h3>Flyers</h3><p>Eye-catching flyers for promotions and offers.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Flyers')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1504274066651-8d31a536b11a?auto=format&fit=crop&w=650&q=80" alt="Printed poster">
-      <div class="product-info"><h3>Posters</h3><p>Custom posters for events and advertising.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Posters')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=650&q=80" alt="Banner and flex design">
-      <div class="product-info"><h3>Banners & Flex</h3><p>Large-format printing for shops and events.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Banners and Flex Printing')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1634942536790-2536e7c5c4b5?auto=format&fit=crop&w=650&q=80" alt="Printed stickers and labels">
-      <div class="product-info"><h3>Stickers & Labels</h3><p>Product labels, logo stickers and custom designs.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Stickers and Labels')">Enquire Now</a></div>
-    </article>
-  </div>
+<h3 class="catalog-heading" id="marketing">Marketing & Promotional Printing</h3>
+<div class="grid">
+<article class="product"><img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=650&q=80" alt="Flyers"><div class="product-info"><h3>Flyers</h3><p>Eye-catching flyers for promotions and offers.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Flyers')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1504274066651-8d31a536b11a?auto=format&fit=crop&w=650&q=80" alt="Posters"><div class="product-info"><h3>Posters</h3><p>Custom posters for events and advertising.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Posters')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=650&q=80" alt="Banners"><div class="product-info"><h3>Banners & Flex</h3><p>Large-format printing for shops and events.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Banners and Flex Printing')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1634942536790-2536e7c5c4b5?auto=format&fit=crop&w=650&q=80" alt="Stickers"><div class="product-info"><h3>Stickers & Labels</h3><p>Product labels, logo stickers and custom designs.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Stickers and Labels')">Enquire Now</a></div></article>
+</div>
 
-  <h3 id="other" style="color:#18324b;margin:40px 0 15px">Other Printing Services</h3>
-  <div class="grid">
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=650&q=80" alt="Invitation cards">
-      <div class="product-info"><h3>Invitation Cards</h3><p>Invitations for weddings, parties and occasions.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Invitation Cards')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=650&q=80" alt="Printed menu">
-      <div class="product-info"><h3>Menus</h3><p>Menu cards for restaurants, cafes and hotels.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Menu Printing')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=650&q=80" alt="ID cards">
-      <div class="product-info"><h3>ID Cards</h3><p>Custom identity cards for teams and institutions.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('ID Cards')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=650&q=80" alt="Printed calendar">
-      <div class="product-info"><h3>Calendars</h3><p>Personalised desk and wall calendars.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Calendars')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=650&q=80" alt="Photo printing">
-      <div class="product-info"><h3>Photo Prints</h3><p>Print your favourite memories in quality.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Photo Prints')">Enquire Now</a></div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=650&q=80" alt="Custom printed T-shirt">
-      <div class="product-info"><h3>T-Shirt Printing</h3><p>Custom T-shirts for teams, events and brands.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('T-Shirt Printing')">Enquire Now</a></div>
-    </article>
-  </div>
+<h3 class="catalog-heading" id="other">Other Printing Services</h3>
+<div class="grid">
+<article class="product"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=650&q=80" alt="Invitations"><div class="product-info"><h3>Invitation Cards</h3><p>Invitations for weddings, parties and occasions.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Invitation Cards')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=650&q=80" alt="Menus"><div class="product-info"><h3>Menus</h3><p>Menu cards for restaurants, cafes and hotels.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Menu Printing')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=650&q=80" alt="ID cards"><div class="product-info"><h3>ID Cards</h3><p>Identity cards for teams and institutions.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('ID Cards')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=650&q=80" alt="Calendars"><div class="product-info"><h3>Calendars</h3><p>Personalised desk and wall calendars.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Calendars')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=650&q=80" alt="Photo prints"><div class="product-info"><h3>Photo Prints</h3><p>Print your favourite memories in quality.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('Photo Prints')">Enquire Now</a></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=650&q=80" alt="T-shirt printing"><div class="product-info"><h3>T-Shirt Printing</h3><p>Custom T-shirts for teams, events and brands.</p><div class="price">Get a quote</div><a href="#enquiry" onclick="chooseProduct('T-Shirt Printing')">Enquire Now</a></div></article>
+</div>
 </section>
 
 <section class="band" id="about">
-  <div>
-    <div class="eyebrow">A printing partner for your ideas</div>
-    <h2>Make Your Brand Stand Out.</h2>
-    <p>At Inkspire Printers, we help individuals, businesses and organisations turn ideas into printed products. Whether you need a single personalised gift or bulk business printing, contact us to discuss your requirements.</p>
-    <a class="btn" href="#enquiry">Start Your Enquiry</a>
-    <div class="features">
-      <div class="feature"><b>Custom Designs</b><span>Printing tailored to your needs.</span></div>
-      <div class="feature"><b>Bulk Orders</b><span>Ask us about quantity requirements.</span></div>
-      <div class="feature"><b>Many Products</b><span>Gifts, stationery and promotions.</span></div>
-    </div>
-  </div>
-  <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="Creative design and printing workspace">
+<div>
+ <div class="eyebrow">A printing partner for your ideas</div>
+ <h2>Make Your Brand Stand Out.</h2>
+ <p>At Inkspire Printers, we help individuals, businesses and organisations turn ideas into printed products. Contact us for personalised gifts, business stationery and bulk printing.</p>
+ <a class="btn btn-pink" href="#enquiry">Start Your Enquiry</a>
+ <div class="features">
+  <div class="feature"><b>Custom Designs</b><span>Printing tailored to your needs.</span></div>
+  <div class="feature"><b>Bulk Orders</b><span>Ask us about quantity requirements.</span></div>
+  <div class="feature"><b>Many Products</b><span>Gifts, stationery and promotions.</span></div>
+ </div>
+</div>
+<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="Creative workspace">
 </section>
 
 <section class="enquiry" id="enquiry">
-  <div class="section-head">
-    <div class="eyebrow">Let's get printing</div>
-    <h2>Request a Printing Quote</h2>
-    <p>Share your details and requirements. Your enquiry will open directly in WhatsApp.</p>
-  </div>
-  <div class="form-wrap">
-    <form id="quoteForm">
-      <div class="form-grid">
-        <input id="name" type="text" placeholder="Your Name" required>
-        <input id="phone" type="tel" placeholder="Your Phone Number" required>
-        <select id="product" required>
-          <option value="">Select a Product</option>
-          <option>Custom Printed Mugs</option>
-          <option>Custom Bottles</option>
-          <option>Personalised Diaries</option>
-          <option>Printed Pens</option>
-          <option>Custom Keychains</option>
-          <option>Diary and Pen Combo</option>
-          <option>Business Pamphlets</option>
-          <option>Brochures</option>
-          <option>Certificates</option>
-          <option>Visiting Cards</option>
-          <option>Letterheads</option>
-          <option>Printed Envelopes</option>
-          <option>Flyers</option>
-          <option>Posters</option>
-          <option>Banners and Flex Printing</option>
-          <option>Stickers and Labels</option>
-          <option>Invitation Cards</option>
-          <option>Menu Printing</option>
-          <option>ID Cards</option>
-          <option>Calendars</option>
-          <option>Photo Prints</option>
-          <option>T-Shirt Printing</option>
-          <option>Other</option>
-        </select>
-        <input id="quantity" type="number" min="1" placeholder="Quantity">
-        <textarea id="details" placeholder="Tell us about your design, size, quantity or other requirements"></textarea>
-      </div>
-      <button class="btn" type="submit">Send Enquiry on WhatsApp</button>
-    </form>
-  </div>
+<div class="section-head">
+ <div class="eyebrow">Let's get printing</div>
+ <h2>Request a Printing Quote</h2>
+ <p>Fill in your details and send your enquiry directly to WhatsApp.</p>
+</div>
+<div class="form-wrap">
+<form id="quoteForm">
+ <div class="form-grid">
+  <input id="name" type="text" placeholder="Your Name" required>
+  <input id="phone" type="tel" placeholder="Your Phone Number" required>
+  <select id="product" required>
+   <option value="">Select a Product</option>
+   <option>Custom Printed Mugs</option>
+   <option>Custom Bottles</option>
+   <option>Personalised Diaries</option>
+   <option>Printed Pens</option>
+   <option>Custom Keychains</option>
+   <option>Diary and Pen Combo</option>
+   <option>Business Pamphlets</option>
+   <option>Brochures</option>
+   <option>Certificates</option>
+   <option>Visiting Cards</option>
+   <option>Letterheads</option>
+   <option>Printed Envelopes</option>
+   <option>Flyers</option>
+   <option>Posters</option>
+   <option>Banners and Flex Printing</option>
+   <option>Stickers and Labels</option>
+   <option>Invitation Cards</option>
+   <option>Menu Printing</option>
+   <option>ID Cards</option>
+   <option>Calendars</option>
+   <option>Photo Prints</option>
+   <option>T-Shirt Printing</option>
+   <option>Other</option>
+  </select>
+  <input id="quantity" type="number" min="1" placeholder="Quantity">
+  <textarea id="details" placeholder="Tell us your design, size and other requirements"></textarea>
+ </div>
+ <button class="btn btn-pink" type="submit">Send Enquiry on WhatsApp</button>
+</form>
+</div>
 </section>
 
 <section class="contact" id="contact">
-  <div class="eyebrow">Get in touch</div>
-  <h2>Let's Bring Your Ideas to Life.</h2>
-  <p>Have a project in mind? Contact Inkspire Printers for product details, pricing and custom printing enquiries.</p>
-  <p><strong>Phone / WhatsApp:</strong> +91 86604 83101</p>
-  <p><strong>Address:</strong> Ganesh, Sawmill Road, Kempegowdanagar, Maheswari Nagar, T. Dasarahalli, Bengaluru, Karnataka – 560057.</p>
-  <a class="btn" href="https://wa.me/918660483101" target="_blank" rel="noopener">Chat with Us on WhatsApp</a>
+<div class="eyebrow">Get in touch</div>
+<h2>Let's Bring Your Ideas to Life.</h2>
+<p>Phone / WhatsApp: +91 86604 83101</p>
+<p>Address: Ganesh, Sawmill Road, Kempegowdanagar, Maheswari Nagar, T. Dasarahalli, Bengaluru, Karnataka – 560057.</p>
+<a class="btn" href="https://wa.me/918660483101" target="_blank" rel="noopener">Chat with Us on WhatsApp</a>
 </section>
 </main>
 
 <footer>
-  <p>© <span id="year"></span> Inkspire Printers. All Rights Reserved.</p>
-  <p>You Think It. We Print It.</p>
+<p>© <span id="year"></span> <strong>Inkspire Printers</strong>. All Rights Reserved.</p>
+<p>You Think It. We Print It.</p>
 </footer>
 
 <script>
-function chooseProduct(productName){
-  document.getElementById('product').value=productName;
+function chooseProduct(name){
+ document.getElementById('product').value=name;
 }
 document.getElementById('quoteForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  const name=document.getElementById('name').value.trim();
-  const phone=document.getElementById('phone').value.trim();
-  const product=document.getElementById('product').value;
-  const quantity=document.getElementById('quantity').value || 'Not specified';
-  const details=document.getElementById('details').value.trim() || 'No additional details';
-  if(!name || !phone || !product){
-    alert('Please fill in your name, phone number and product.');
-    return;
-  }
-  const message=
-    'Hello Inkspire Printers! I would like to enquire about printing.%0A%0A'+
-    '*Name:* '+encodeURIComponent(name)+'%0A'+
-    '*Phone:* '+encodeURIComponent(phone)+'%0A'+
-    '*Product:* '+encodeURIComponent(product)+'%0A'+
-    '*Quantity:* '+encodeURIComponent(quantity)+'%0A'+
-    '*Requirements:* '+encodeURIComponent(details);
-  window.open('https://wa.me/918660483101?text='+message,'_blank');
+ e.preventDefault();
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const product=document.getElementById('product').value;
+ const quantity=document.getElementById('quantity').value||'Not specified';
+ const details=document.getElementById('details').value.trim()||'No additional details';
+ if(!name||!phone||!product){
+  alert('Please fill in your name, phone number and product.');
+  return;
+ }
+ const message=`Hello Inkspire Printers! I would like to enquire about printing.
+
+Name: ${name}
+Phone: ${phone}
+Product: ${product}
+Quantity: ${quantity}
+Requirements: ${details}`;
+ window.open('https://wa.me/918660483101?text='+encodeURIComponent(message),'_blank');
 });
 document.getElementById('year').textContent=new Date().getFullYear();
+
+const slides=document.querySelectorAll('.slide');
+let current=0;
+setInterval(()=>{
+ slides[current].classList.remove('active');
+ current=(current+1)%slides.length;
+ slides[current].classList.add('active');
+},2500);
 </script>
 </body>
 </html>
